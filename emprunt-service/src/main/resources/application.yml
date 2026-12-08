@@ -1,0 +1,27 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: emprunt-service
+  datasource:
+    url: jdbc:h2:mem:empruntdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      group-id: emprunt-livre-projection
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+security:
+  issuer: http://localhost:9000
+  jwks-uri: http://localhost:9000/.well-known/jwks.json

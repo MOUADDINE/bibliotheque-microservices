@@ -1,0 +1,9 @@
+# Cles privees : ne JAMAIS publier
+**/keys/
+*.pem
+
+# IntelliJ / Maven
+.idea/
+*.iml
+target/
+data/

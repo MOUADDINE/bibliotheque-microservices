@@ -1,0 +1,28 @@
+server:
+  port: 8091
+spring:
+  application:
+    name: livre-service
+  datasource:
+    url: jdbc:h2:mem:livredb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      group-id: livre-emprunt-listener
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+security:
+  issuer: http://localhost:9000
+  jwks-uri: http://localhost:9000/.well-known/jwks.json
